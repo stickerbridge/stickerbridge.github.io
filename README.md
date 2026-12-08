@@ -10,7 +10,7 @@ sticker packs (static + animated) into WhatsApp stickers.
   mint accent `#5BD6B0`, corner radii 15/20/25.
 
 ## Files
-- `index.html` — single-page bilingual (EN/AR) landing with JSON-LD, OG tags
-- `stickerbridge-v1.2.apk` — the app (v1.2, Android 9+)
+- `index.html` — English landing page (`/ar/index.html` is the full Arabic RTL version; hreflang + language switcher) with JSON-LD, OG tags
+- `stickerbridge-v1.3.apk` — the app (v1.3, Android 9+)
 - `assets/` — styles, icons, OG image
 - `sitemap.xml`, `robots.txt`

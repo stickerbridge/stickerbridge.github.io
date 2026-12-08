@@ -184,3 +184,29 @@ footer .copy{font-size:13.5px;color:var(--text-2)}
   .reveal{opacity:1;transform:none}
   html{scroll-behavior:auto}
 }
+
+/* v1.3 additions: language switch, 4-tab app nav, Create mockup, RTL */
+.lang-switch{display:inline-flex;border:1px solid var(--outline);border-radius:999px;overflow:hidden;background:var(--surface)}
+.main-nav .lang-switch a{padding:6px 14px;font-size:13.5px;font-weight:600;color:var(--text-2)}
+.main-nav .lang-switch a.on{background:var(--surface-high);color:var(--accent)}
+.main-nav .lang-switch a:hover{text-decoration:none;color:var(--text)}
+.main-nav .lang-switch a.on:hover{color:var(--accent)}
+@media(max-width:760px){.main-nav{gap:12px}.main-nav .lang-switch a:not(.btn){display:block}}
+.app-nav .it{font-size:10px;text-align:center}
+.app-nav .it .ic{width:42px}
+.chips{display:flex;gap:8px;flex-wrap:wrap}
+.chip{font-size:12px;background:var(--surface-high);color:var(--text-2);border-radius:999px;padding:6px 12px}
+.chip.on{background:rgba(91,214,176,.16);color:var(--accent);font-weight:600}
+.crop{text-align:center}
+.crop-box{width:150px;height:150px;margin:6px auto 12px;border:2px dashed var(--accent);border-radius:var(--r-m);background:var(--surface-high);display:grid;place-items:center;font-size:64px}
+.crop p{font-size:13px;color:var(--text-2)}
+@media(min-width:921px){.showcase.flip .container{direction:ltr}[dir=rtl] .showcase.flip .container{direction:rtl}}
+[dir=rtl] .kicker{letter-spacing:0;text-transform:none}
+[dir=rtl] h1,[dir=rtl] h2,[dir=rtl] h3{letter-spacing:0;line-height:1.4}
+[dir=rtl] .hero p.lead{max-width:540px}
+[dir=rtl] .phone{direction:rtl}
+[dir=rtl] .field .hint{direction:rtl}
+[dir=rtl] .skip{left:auto;right:-9999px;border-radius:0 0 0 var(--r-s)}
+[dir=rtl] .skip:focus{right:0;left:auto}
+.chip{padding:6px 10px}
+.chips{gap:6px}
