@@ -11,6 +11,6 @@ sticker packs (static + animated) into WhatsApp stickers.
 
 ## Files
 - `index.html` — English landing page (`/ar/index.html` is the full Arabic RTL version; hreflang + language switcher) with JSON-LD, OG tags
-- `stickerbridge-v1.3.apk` — the app (v1.3, Android 9+)
+- `stickerbridge-v1.4.apk` — the app (v1.4, Android 9+)
 - `assets/` — styles, icons, OG image
 - `sitemap.xml`, `robots.txt`
