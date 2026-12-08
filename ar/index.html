@@ -2,396 +2,94 @@
 <html lang="ar" dir="rtl">
 <head>
 <meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script>document.documentElement.className='js'</script>
 <script>
-// Language: remembered choice wins; otherwise detect the browser language on the root page only.
-(function(){try{
-  var s=localStorage.getItem('sb_lang'),p=location.pathname,onAr=/^\/ar(\/|$)/.test(p);
-  if(!s&&!onAr){var l=(navigator.languages&&navigator.languages[0])||navigator.language||'';if(/^ar/i.test(l))s='ar';}
-  if(s==='ar'&&!onAr)location.replace('/ar/'+location.search+location.hash);
-  else if(s==='en'&&onAr)location.replace('/'+location.search+location.hash);
-}catch(e){}})();
+(function(){try{var s=localStorage.getItem('sb_lang');if(s==='en')location.replace('/'+location.search+location.hash);}catch(e){}})();
 </script>
-<title>ستيكر بريدج — تحويل ستيكرات تليجرام إلى واتساب وصناعة ستيكراتك لأندرويد</title>
-<meta name="description" content="ستيكر بريدج تطبيق أندرويد مجاني يحوّل حزم ستيكرات تليجرام الثابتة والمتحركة إلى ستيكرات واتساب، ويتيح لك صناعة ستيكراتك من الصور وملفات GIF والفيديو. بالعربية والإنجليزية، بدون إعلانات وبدون تسجيل.">
-<meta name="keywords" content="ستيكرات واتساب, تحويل ستيكرات تليجرام للواتساب, ستيكرات تليجرام, صناعة ستيكرات واتساب, ستيكرات متحركة, whatsapp sticker converter, telegram to whatsapp stickers">
+<title>ستيكر بريدج | تحويل ستيكرات تليجرام إلى واتساب وصناعة ستيكراتك</title>
+<meta name="description" content="ستيكر بريدج تطبيق أندرويد مجاني يحوّل حزم ستيكرات تليجرام إلى ستيكرات واتساب، حتى المتحركة منها، ويصنع ستيكرات من صورك ومقاطع GIF والفيديو. بلا إعلانات وبلا حساب.">
 <link rel="canonical" href="https://stickerbridge.github.io/ar/">
 <link rel="alternate" hreflang="en" href="https://stickerbridge.github.io/">
 <link rel="alternate" hreflang="ar" href="https://stickerbridge.github.io/ar/">
 <link rel="alternate" hreflang="x-default" href="https://stickerbridge.github.io/">
-<meta name="robots" content="index, follow">
+<meta name="robots" content="index, follow, max-image-preview:large">
 <meta name="theme-color" content="#14161B">
-<!-- Open Graph -->
 <meta property="og:type" content="website">
 <meta property="og:site_name" content="Sticker Bridge">
-<meta property="og:title" content="ستيكر بريدج — حوّل ستيكرات تليجرام إلى واتساب واصنع ستيكراتك">
-<meta property="og:description" content="انقل حزم ستيكرات تليجرام إلى واتساب، أو اصنع ستيكراتك من الصور وملفات GIF والفيديو. مجاني، بدون إعلانات وبدون تسجيل.">
+<meta property="og:title" content="ستيكر بريدج: ستيكرات تليجرام على واتساب">
+<meta property="og:description" content="حوّل حزم ستيكرات تليجرام إلى واتساب، أو اصنع ستيكرات من صورك ومقاطعك. مجاني لأندرويد، بلا إعلانات وبلا حساب.">
 <meta property="og:url" content="https://stickerbridge.github.io/ar/">
 <meta property="og:image" content="https://stickerbridge.github.io/assets/og-image.png">
 <meta property="og:image:width" content="1200">
 <meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Sticker Bridge app icon and tagline">
 <meta property="og:locale" content="ar_AR">
 <meta property="og:locale:alternate" content="en_US">
-<!-- Twitter -->
 <meta name="twitter:card" content="summary_large_image">
-<meta name="twitter:title" content="ستيكر بريدج — حوّل ستيكرات تليجرام إلى واتساب واصنع ستيكراتك">
-<meta name="twitter:description" content="حوّل حزم ستيكرات تليجرام واصنع ستيكرات واتساب خاصة بك. تطبيق أندرويد مجاني بالعربية والإنجليزية.">
+<meta name="twitter:title" content="ستيكر بريدج: ستيكرات تليجرام على واتساب">
+<meta name="twitter:description" content="حوّل حزم ستيكرات تليجرام إلى واتساب، أو اصنع ستيكرات من صورك ومقاطعك. مجاني لأندرويد، بلا إعلانات وبلا حساب.">
 <meta name="twitter:image" content="https://stickerbridge.github.io/assets/og-image.png">
+<link rel="icon" href="/favicon.ico" sizes="32x32">
 <link rel="icon" type="image/svg+xml" href="/assets/favicon.svg">
-<link rel="apple-touch-icon" href="/assets/icon-192.png">
+<link rel="apple-touch-icon" href="/assets/apple-touch-icon.png">
 <link rel="manifest" href="/site.webmanifest">
-<link rel="stylesheet" href="/assets/style.css?v=4">
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "SoftwareApplication",
-  "name": "Sticker Bridge",
-  "alternateName": "ستيكر بريدج",
-  "operatingSystem": "Android 8.0 or higher",
-  "applicationCategory": "UtilitiesApplication",
-  "description": "يحوّل ستيكر بريدج حزم ستيكرات تليجرام الثابتة والمتحركة إلى ستيكرات واتساب على أندرويد، ويصنع ستيكرات من الصور وGIF والفيديو. بالعربية والإنجليزية، بدون إعلانات وبدون تسجيل. رمز بوت تليجرام لا يغادر هاتفك أبدًا.",
-  "url": "https://stickerbridge.github.io/ar/",
-  "downloadUrl": "https://stickerbridge.github.io/stickerbridge-v1.5.apk",
-  "softwareVersion": "1.5",
-  "fileSize": "3.4MB",
-  "inLanguage": [
-    "en",
-    "ar"
-  ],
-  "offers": {
-    "@type": "Offer",
-    "price": "0",
-    "priceCurrency": "USD"
-  },
-  "author": {
-    "@type": "Organization",
-    "name": "Sticker Bridge"
-  },
-  "featureList": "تحويل ستيكرات تليجرام إلى واتساب، دعم الستيكرات المتحركة، تحويل انتقائي، صناعة ستيكرات من الصور وGIF والفيديو، وضع تجهيز الستيكر بصوت، استيراد ستيكرات واتساب، العربية والإنجليزية مع RTL، تحويل في الخلفية مع إشعارات، دعم واتساب للأعمال، حفظ الرمز على الجهاز، فتح ملفات الستيكرات مباشرة (.wastickers و.zip و.webp و.tgs) مع معاينة وزر إضافة إلى واتساب"
-}
-</script>
-<script type="application/ld+json">
-{
-  "@context": "https://schema.org",
-  "@type": "FAQPage",
-  "inLanguage": "ar",
-  "mainEntity": [
-    {
-      "@type": "Question",
-      "name": "ما هو ستيكر بريدج؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "ستيكر بريدج تطبيق أندرويد مجاني يحوّل حزم ستيكرات تليجرام إلى ستيكرات واتساب، ويتيح لك صناعة ستيكراتك من الصور وملفات GIF والفيديو. الصق رابط الحزمة من تليجرام (t.me/addstickers/…)، اختر الستيكرات التي تريدها، وأضفها إلى واتساب أو واتساب للأعمال."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ما الجديد في الإصدار 1.5؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "يعمل ستيكر بريدج الآن على أندرويد 8 وما بعده. ويمكنك أيضًا فتح ملفات الستيكرات مباشرة: ملفات .wastickers و.zip و.webp و.tgs تفتح في ستيكر بريدج مع معاينة وزر «إضافة إلى واتساب»، فيمكن معاينة أي ملف ستيكر يصلك وإضافته دون الحاجة إلى رابط تليجرام."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل يدعم الستيكرات المتحركة من تليجرام؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعم. تُدعم الحزم الثابتة والمتحركة، وتحتفظ الحزم المتحركة بحركتها كستيكرات متحركة في واتساب."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "لماذا أحتاج إلى رمز بوت تليجرام؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "يقدّم تليجرام ملفات الستيكرات عبر واجهة البوتات. يستخدم ستيكر بريدج رمز بوت تنشئه بنفسك من @BotFather، مجانًا وفي دقيقة تقريبًا، لتنزيل ملفات الحزمة. يُحفظ على جهازك فقط ولا يُرسل إلا إلى واجهة تليجرام نفسها. وفي الإعدادات دليل مبسّط يرشدك خطوة بخطوة. لا تحتاج إلى رمز لتبويب «إنشاء»."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "كيف تعمل الستيكرات التي تحمل صوتًا؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "صيغة ستيكرات واتساب لا تحمل الصوت بحد ذاتها. وضع «ستيكر بصوت» في ستيكر بريدج يجهّز المقطع، وتُنهي الستيكر داخل صانع ستيكرات واتساب نفسه."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل ترفعون ستيكراتي إلى خادم ما؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "لا. التحويل يتم على هاتفك. تنتقل ملفات الستيكرات مباشرة من خوادم تليجرام إلى جهازك، وتذهب الحزمة الجاهزة مباشرة إلى واتساب. لا يوجد خادم لستيكر بريدج في المنتصف."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل أستطيع تحويل بعض الستيكرات فقط من الحزمة؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعم. بعد جلب الحزمة تظهر لك شبكة الستيكرات كاملة وتحدد ما تريده، الحزمة كلها أو بضعة ستيكرات."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل يعمل مع واتساب للأعمال؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعم. يمكن إضافة كل حزمة إلى واتساب أو إلى واتساب للأعمال، حسب ما تفضّل."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "هل ستيكر بريدج مجاني فعلًا؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "نعم. مجاني بلا إعلانات ولا اشتراكات ولا مشتريات داخل التطبيق ولا نسخة مدفوعة، وبدون تسجيل. هو مشروع جانبي مستقل."
-      }
-    },
-    {
-      "@type": "Question",
-      "name": "ما إصدارات أندرويد المدعومة؟",
-      "acceptedAnswer": {
-        "@type": "Answer",
-        "text": "أندرويد 8 (Oreo) وما بعده. يُثبَّت ملف APK مباشرة. اسمح بالتثبيت من المتصفح عندما يسألك أندرويد وستكون جاهزًا."
-      }
-    }
-  ]
-}
-</script>
+<link rel="stylesheet" href="/assets/style.css?v=5">
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"SoftwareApplication","name":"Sticker Bridge","alternateName":"ستيكر بريدج","operatingSystem":"Android 8.0 or higher","applicationCategory":"UtilitiesApplication","description":"Free Android app that converts Telegram sticker packs, static and animated, into WhatsApp stickers and makes stickers from photos, GIFs and videos. Arabic and English, no ads, no account.","url":"https://stickerbridge.github.io/","downloadUrl":"https://stickerbridge.github.io/stickerbridge-v1.5.apk","softwareVersion":"1.5","fileSize":"3.4MB","inLanguage":["en","ar"],"image":"https://stickerbridge.github.io/assets/icon-512.png","offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"author":{"@type":"Person","name":"Ali Abdelmoaty","sameAs":["https://www.linkedin.com/in/ali-abdelmoaty10","https://github.com/aliabdelmoaty"]},"featureList":"Telegram to WhatsApp sticker conversion, animated sticker support, choose which stickers to convert, stickers from photos, GIFs and videos, sound sticker prep mode, import stickers from WhatsApp, open .wastickers .zip .webp .tgs files, Arabic and English with RTL, background conversion with notifications, WhatsApp Business support, token stored on device"}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"ما هو ستيكر بريدج؟","acceptedAnswer":{"@type":"Answer","text":"تطبيق أندرويد مجاني يحوّل حزم ستيكرات تليجرام إلى ستيكرات واتساب، ويصنع ستيكرات جديدة من الصور ومقاطع GIF والفيديو. تلصق رابط الحزمة (t.me/addstickers/…)، وتختار الستيكرات، وتضيفها إلى واتساب أو واتساب للأعمال."}},{"@type":"Question","name":"هل هو مجاني فعلًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم. بلا إعلانات، وبلا اشتراك، وبلا شراء داخل التطبيق، وبلا نسخة مدفوعة، وبلا تسجيل. هو مشروع مستقل أعمل عليه في وقتي الخاص."}},{"@type":"Question","name":"هل يدعم ستيكرات تليجرام المتحركة؟","acceptedAnswer":{"@type":"Answer","text":"نعم. الحزم المتحركة تتحول إلى ستيكرات واتساب متحركة وتحتفظ بحركتها."}},{"@type":"Question","name":"لماذا يطلب رمز بوت تليجرام؟","acceptedAnswer":{"@type":"Answer","text":"تليجرام يقدّم ملفات الستيكرات عبر واجهة البوتات. تنشئ الرمز بنفسك من @BotFather في دقيقة تقريبًا. يُحفظ على هاتفك ولا يُرسل إلا إلى تليجرام. في الإعدادات دليل للمبتدئين. وتبويب إنشاء لا يحتاج رمزًا."}},{"@type":"Question","name":"هل تُرفع ستيكراتي إلى خادم؟","acceptedAnswer":{"@type":"Answer","text":"لا. التحويل يتم على هاتفك. الملفات تنتقل من تليجرام إلى جهازك، والحزمة الجاهزة تدخل واتساب مباشرة. لا يوجد خادم لستيكر بريدج في الوسط."}},{"@type":"Question","name":"هل أستطيع تحويل بعض ستيكرات الحزمة فقط؟","acceptedAnswer":{"@type":"Answer","text":"نعم. بعد جلب الحزمة تظهر لك الشبكة كاملة، وتحدد منها ما تريد."}},{"@type":"Question","name":"هل يعمل مع واتساب للأعمال؟","acceptedAnswer":{"@type":"Answer","text":"نعم. كل حزمة يمكن إضافتها إلى واتساب أو واتساب للأعمال، حسب ما تفضّل."}},{"@type":"Question","name":"كيف تعمل الستيكرات الصوتية؟","acceptedAnswer":{"@type":"Answer","text":"صيغة ستيكرات واتساب لا تحمل صوتًا بنفسها. وضع الستيكر الصوتي يجهّز المقطع، وتكمل الستيكر في صانع الستيكرات داخل واتساب. الشرح الكامل هنا."}},{"@type":"Question","name":"ما إصدارات أندرويد المدعومة؟","acceptedAnswer":{"@type":"Answer","text":"أندرويد 8 (أوريو) وما بعده. افتح ملف APK، واسمح بالتثبيت من المتصفح عندما يسألك أندرويد، وانتهى الأمر."}}]}</script>
 </head>
 <body>
-<a class="skip" href="#main">انتقل إلى المحتوى</a>
-
-<svg width="0" height="0" style="position:absolute" aria-hidden="true">
-  <defs>
-    <symbol id="i-logo" viewBox="0 0 108 108">
-      <path fill="#fff" d="M34,30 L74,30 Q80,30 80,36 L80,60 L60,80 L34,80 Q28,80 28,74 L28,36 Q28,30 34,30 Z"/>
-      <path fill="#9AD7C8" d="M80,60 L60,80 L60,66 Q60,60 66,60 Z"/>
-      <path fill="#1B6B5A" d="M42,44 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M58,44 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/>
-      <path d="M41,56 Q54,68 67,56" stroke="#1B6B5A" stroke-width="3.5" stroke-linecap="round" fill="none"/>
-    </symbol>
-    <symbol id="i-note" viewBox="0 -960 960 960"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v400L600-120H200Zm360-80 200-200H560v200ZM280-400h200v-80H280v80Zm0-160h400v-80H280v80Z"/></symbol>
-    <symbol id="i-swap" viewBox="0 -960 960 960"><path d="M280-160 80-360l200-200 56 57-103 103h287v80H233l103 103-56 57Zm400-240-56-57 103-103H440v-80h287L624-743l56-57 200 200-200 200Z"/></symbol>
-    <symbol id="i-gear" viewBox="0 -960 960 960"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z"/></symbol>
-    <symbol id="i-download" viewBox="0 0 960 960"><path d="M480,640L280,440L336,382L440,486L440,160L520,160L520,486L624,382L680,440L480,640ZM240,800Q207,800 183.5,776.5Q160,753 160,720L160,600L240,600L240,720L720,720L720,600L800,600L800,720Q800,753 776.5,776.5Q753,800 720,800L240,800Z"/></symbol>
-    <symbol id="i-key" viewBox="0 0 960 960"><path d="M280,560Q247,560 223.5,536.5Q200,513 200,480Q200,447 223.5,423.5Q247,400 280,400Q313,400 336.5,423.5Q360,447 360,480Q360,513 336.5,536.5Q313,560 280,560ZM280,720Q180,720 110,650Q40,580 40,480Q40,380 110,310Q180,240 280,240Q347,240 401.5,273Q456,306 488,360L840,360L960,480L780,660L700,600L620,660L535,600L488,600Q456,654 401.5,687Q347,720 280,720Z"/></symbol>
-    <symbol id="i-paste" viewBox="0 0 960 960"><path d="M200,840Q167,840 143.5,816.5Q120,793 120,760L120,200Q120,167 143.5,143.5Q167,120 200,120L367,120Q378,85 410,62.5Q442,40 480,40Q520,40 551.5,62.5Q583,85 594,120L760,120Q793,120 816.5,143.5Q840,167 840,200L840,760Q840,793 816.5,816.5Q793,840 760,840L200,840ZM480,200Q497,200 508.5,188.5Q520,177 520,160Q520,143 508.5,131.5Q497,120 480,120Q463,120 451.5,131.5Q440,143 440,160Q440,177 451.5,188.5Q463,180 480,180Z"/></symbol>
-    <symbol id="i-search" viewBox="0 -960 960 960"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></symbol>
-    <symbol id="i-play" viewBox="0 -960 960 960"><path d="M320-200v-560l440 280-440 280Z"/></symbol>
-    <symbol id="i-check" viewBox="0 -960 960 960"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></symbol>
-    <symbol id="i-shield" viewBox="0 -960 960 960"><path d="M480-80q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Z"/></symbol>
-    <symbol id="i-bolt" viewBox="0 -960 960 960"><path d="m422-232 207-248H469l29-227-185 267h139l-30 208Z"/></symbol>
-    <symbol id="i-bell" viewBox="0 -960 960 960"><path d="M160-200v-80h80v-280q0-83 50-147.5T420-792v-28q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v28q80 20 130 84.5T720-560v280h80v80H160Zm320-300Zm0 420q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM320-280h320v-280q0-66-47-113t-113-47q-66 0-113 47t-47 113v280Z"/></symbol>
-    <symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol>
-    <symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol>
-    <symbol id="i-plus" viewBox="0 -960 960 960"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></symbol>
-    <symbol id="i-image" viewBox="0 -960 960 960"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm40-160h480L570-480 450-320l-90-120-120 160Z"/></symbol>
-    <symbol id="i-mic" viewBox="0 -960 960 960"><path d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm-40 280v-123q-104-14-172-93t-68-184h80q0 83 58.5 141.5T480-320q83 0 141.5-58.5T680-520h80q0 105-68 184t-172 93v123h-80Z"/></symbol>
-    <symbol id="i-globe" viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5t-127.500-86Q143-252 111.500-325T80-480q0-83 31.500-155.500t86-127Q252-817 325-848.500T480-880q83 0 155.500 31.500t127 86q54.500 54.500 86 127T880-480q0 82-31.500 155t-86 127.500q-54.500 54.500-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.500-68.500T322-320H204q29 50 72.500 87t99.500 55Zm208 0q56-18 99.500-55t72.500-87H638q-9 38-22.500 73.500T584-178ZM170-400h136q-3-20-4.500-39.500T300-480q0-21 1.500-40.500T306-560H170q-5 20-7.500 39.500T160-480q0 21 2.500 40.500T170-400Zm216 0h188q3-20 4.500-39.500T580-480q0-21-1.500-40.500T574-560H386q-3 20-4.500 39.500T380-480q0 21 1.500 40.500T386-400Zm268 0h136q5-20 7.500-39.500T800-480q0-21-2.500-40.500T790-560H654q3 20 4.500 39.500T660-480q0 21-1.500 40.500T654-400Zm-16-240h118q-29-50-72.500-87T584-782q18 33 31.500 68.500T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.500-73.500T376-782q-56 18-99.500 55T204-640Z"/></symbol>
-    <symbol id="i-import" viewBox="0 -960 960 960"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.500-23.500T160-240v-120h80v120h480v-120h80v120q0 33-23.500 56.500T720-160H240Z"/></symbol>
-  </defs>
-</svg>
-
-<header class="site-header">
-  <div class="container">
-    <a class="brand" href="#top" aria-label="الصفحة الرئيسية لستيكر بريدج">
-      <span class="brand-tile"><svg width="24" height="24" aria-hidden="true"><use href="#i-logo"/></svg></span>
-      <span dir="ltr">Sticker Bridge</span>
-    </a>
-    <nav class="main-nav" aria-label="Main">
-      <a href="#features">المميزات</a><a href="#how">طريقة الاستخدام</a><a href="#faq">الأسئلة الشائعة</a>
-      <div class="lang-switch" role="group" aria-label="اللغة"><a href="/" hreflang="en" lang="en" data-setlang="en">EN</a><a class="on" href="/ar/" hreflang="ar" lang="ar" data-setlang="ar" aria-current="true">العربية</a></div>
-      <a class="btn btn-sm" href="/stickerbridge-v1.5.apk" download>تحميل</a>
-    </nav>
-  </div>
-</header>
-
+<a class="skip" href="#main">تخطَّ إلى المحتوى</a>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><defs><symbol id="i-logo" viewBox="0 0 108 108"><path fill="#fff" d="M34,30 L74,30 Q80,30 80,36 L80,60 L60,80 L34,80 Q28,80 28,74 L28,36 Q28,30 34,30 Z"/><path fill="#9AD7C8" d="M80,60 L60,80 L60,66 Q60,60 66,60 Z"/><path fill="#1B6B5A" d="M42,44 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0 M58,44 a4,4 0 1,0 8,0 a4,4 0 1,0 -8,0"/><path d="M41,56 Q54,68 67,56" stroke="#1B6B5A" stroke-width="3.5" stroke-linecap="round" fill="none"/></symbol><symbol id="i-note" viewBox="0 -960 960 960"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v400L600-120H200Zm360-80 200-200H560v200ZM280-400h200v-80H280v80Zm0-160h400v-80H280v80Z"/></symbol><symbol id="i-swap" viewBox="0 -960 960 960"><path d="M280-160 80-360l200-200 56 57-103 103h287v80H233l103 103-56 57Zm400-240-56-57 103-103H440v-80h287L624-743l56-57 200 200-200 200Z"/></symbol><symbol id="i-gear" viewBox="0 -960 960 960"><path d="m370-80-16-128q-13-5-24.5-12T307-235l-119 50L78-375l103-78q-1-7-1-13.5v-27q0-6.5 1-13.5L78-585l110-190 119 50q11-8 23-15t24-12l16-128h220l16 128q13 5 24.5 12t22.5 15l119-50 110 190-103 78q1 7 1 13.5v27q0 6.5-2 13.5l103 78-110 190-118-50q-11 8-23 15t-24 12L590-80H370Zm112-260q58 0 99-41t41-99q0-58-41-99t-99-41q-59 0-99.5 41T342-480q0 58 40.5 99t99.5 41Z"/></symbol><symbol id="i-download" viewBox="0 0 960 960"><path d="M480,640L280,440L336,382L440,486L440,160L520,160L520,486L624,382L680,440L480,640ZM240,800Q207,800 183.5,776.5Q160,753 160,720L160,600L240,600L240,720L720,720L720,600L800,600L800,720Q800,753 776.5,776.5Q753,800 720,800L240,800Z"/></symbol><symbol id="i-key" viewBox="0 0 960 960"><path d="M280,560Q247,560 223.5,536.5Q200,513 200,480Q200,447 223.5,423.5Q247,400 280,400Q313,400 336.5,423.5Q360,447 360,480Q360,513 336.5,536.5Q313,560 280,560ZM280,720Q180,720 110,650Q40,580 40,480Q40,380 110,310Q180,240 280,240Q347,240 401.5,273Q456,306 488,360L840,360L960,480L780,660L700,600L620,660L535,600L488,600Q456,654 401.5,687Q347,720 280,720Z"/></symbol><symbol id="i-paste" viewBox="0 0 960 960"><path d="M200,840Q167,840 143.5,816.5Q120,793 120,760L120,200Q120,167 143.5,143.5Q167,120 200,120L367,120Q378,85 410,62.5Q442,40 480,40Q520,40 551.5,62.5Q583,85 594,120L760,120Q793,120 816.5,143.5Q840,167 840,200L840,760Q840,793 816.5,816.5Q793,840 760,840L200,840ZM480,200Q497,200 508.5,188.5Q520,177 520,160Q520,143 508.5,131.5Q497,120 480,120Q463,120 451.5,131.5Q440,143 440,160Q440,177 451.5,188.5Q463,180 480,180Z"/></symbol><symbol id="i-search" viewBox="0 -960 960 960"><path d="M784-120 532-372q-30 24-69 38t-83 14q-109 0-184.5-75.5T120-580q0-109 75.5-184.5T380-840q109 0 184.5 75.5T640-580q0 44-14 83t-38 69l252 252-56 56ZM380-400q75 0 127.5-52.5T560-580q0-75-52.5-127.5T380-760q-75 0-127.5 52.5T200-580q0 75 52.5 127.5T380-400Z"/></symbol><symbol id="i-play" viewBox="0 -960 960 960"><path d="M320-200v-560l440 280-440 280Z"/></symbol><symbol id="i-check" viewBox="0 -960 960 960"><path d="M382-240 154-468l57-57 171 171 367-367 57 57-424 424Z"/></symbol><symbol id="i-shield" viewBox="0 -960 960 960"><path d="M480-80q-139-35-229.5-159.5T160-516v-244l320-120 320 120v244q0 152-90.5 276.5T480-80Zm0-84q104-33 172-132t68-220v-189l-240-90-240 90v189q0 121 68 220t172 132Z"/></symbol><symbol id="i-bolt" viewBox="0 -960 960 960"><path d="m422-232 207-248H469l29-227-185 267h139l-30 208Z"/></symbol><symbol id="i-bell" viewBox="0 -960 960 960"><path d="M160-200v-80h80v-280q0-83 50-147.5T420-792v-28q0-25 17.5-42.5T480-880q25 0 42.5 17.5T540-820v28q80 20 130 84.5T720-560v280h80v80H160Zm320-300Zm0 420q-33 0-56.5-23.5T400-160h160q0 33-23.5 56.5T480-80ZM320-280h320v-280q0-66-47-113t-113-47q-66 0-113 47t-47 113v280Z"/></symbol><symbol id="i-linkedin" viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433c-1.144 0-2.063-.926-2.063-2.065 0-1.138.92-2.063 2.063-2.063 1.14 0 2.064.925 2.064 2.063 0 1.139-.925 2.065-2.064 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></symbol><symbol id="i-github" viewBox="0 0 16 16"><path d="M8 0C3.58 0 0 3.58 0 8c0 3.54 2.29 6.53 5.47 7.59.4.07.55-.17.55-.38 0-.19-.01-.82-.01-1.49-2.01.37-2.53-.49-2.69-.94-.09-.23-.48-.94-.82-1.13-.28-.15-.68-.52-.01-.53.63-.01 1.08.58 1.23.82.72 1.21 1.87.87 2.33.66.07-.52.28-.87.51-1.07-1.78-.2-3.64-.89-3.64-3.95 0-.87.31-1.59.82-2.15-.08-.2-.36-1.02.08-2.12 0 0 .67-.21 2.2.82.64-.18 1.32-.27 2-.27s1.36.09 2 .27c1.53-1.04 2.2-.82 2.2-.82.44 1.1.16 1.92.08 2.12.51.56.82 1.27.82 2.15 0 3.07-1.87 3.75-3.65 3.95.29.25.54.73.54 1.48 0 1.07-.01 1.93-.01 2.2 0 .21.15.46.55.38A8.01 8.01 0 0 0 16 8c0-4.42-3.58-8-8-8Z"/></symbol><symbol id="i-plus" viewBox="0 -960 960 960"><path d="M440-440H200v-80h240v-240h80v240h240v80H520v240h-80v-240Z"/></symbol><symbol id="i-image" viewBox="0 -960 960 960"><path d="M200-120q-33 0-56.5-23.5T120-200v-560q0-33 23.5-56.5T200-840h560q33 0 56.5 23.5T840-760v560q0 33-23.5 56.5T760-120H200Zm40-160h480L570-480 450-320l-90-120-120 160Z"/></symbol><symbol id="i-mic" viewBox="0 -960 960 960"><path d="M480-400q-50 0-85-35t-35-85v-240q0-50 35-85t85-35q50 0 85 35t35 85v240q0 50-35 85t-85 35Zm-40 280v-123q-104-14-172-93t-68-184h80q0 83 58.5 141.5T480-320q83 0 141.5-58.5T680-520h80q0 105-68 184t-172 93v123h-80Z"/></symbol><symbol id="i-globe" viewBox="0 -960 960 960"><path d="M480-80q-82 0-155-31.5t-127.500-86Q143-252 111.500-325T80-480q0-83 31.500-155.500t86-127Q252-817 325-848.500T480-880q83 0 155.500 31.500t127 86q54.500 54.500 86 127T880-480q0 82-31.500 155t-86 127.500q-54.500 54.500-127 86T480-80Zm0-82q26-36 45-75t31-83H404q12 44 31 83t45 75Zm-104-16q-18-33-31.500-68.500T322-320H204q29 50 72.500 87t99.500 55Zm208 0q56-18 99.500-55t72.500-87H638q-9 38-22.500 73.500T584-178ZM170-400h136q-3-20-4.500-39.500T300-480q0-21 1.500-40.500T306-560H170q-5 20-7.500 39.500T160-480q0 21 2.500 40.500T170-400Zm216 0h188q3-20 4.500-39.500T580-480q0-21-1.500-40.500T574-560H386q-3 20-4.500 39.500T380-480q0 21 1.500 40.500T386-400Zm268 0h136q5-20 7.500-39.500T800-480q0-21-2.500-40.500T790-560H654q3 20 4.500 39.500T660-480q0 21-1.500 40.500T654-400Zm-16-240h118q-29-50-72.500-87T584-782q18 33 31.500 68.500T638-640Zm-234 0h152q-12-44-31-83t-45-75q-26 36-45 75t-31 83Zm-200 0h118q9-38 22.500-73.500T376-782q-56 18-99.500 55T204-640Z"/></symbol><symbol id="i-import" viewBox="0 -960 960 960"><path d="M480-320 280-520l56-58 104 104v-326h80v326l104-104 56 58-200 200ZM240-160q-33 0-56.500-23.500T160-240v-120h80v120h480v-120h80v120q0 33-23.500 56.500T720-160H240Z"/></symbol><symbol id="i-file" viewBox="0 -960 960 960"><path d="M240-80q-33 0-56.5-23.5T160-160v-640q0-33 23.5-56.5T240-880h320l240 240v480q0 33-23.5 56.5T720-80H240Zm280-520v-200H240v640h480v-440H520Z"/></symbol><symbol id="i-phone" viewBox="0 -960 960 960"><path d="M280-40q-33 0-56.5-23.5T200-120v-720q0-33 23.5-56.5T280-920h400q33 0 56.5 23.5T760-840v720q0 33-23.5 56.5T680-40H280Zm0-120v40h400v-40H280Zm0-80h400v-480H280v480Zm0-560h400v-40H280v40Zm0 0v-40 40Zm0 640v40-40Z"/></symbol><symbol id="s1" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F28B82"/><circle cx="32" cy="33" r="17" fill="#fff"/><circle cx="26" cy="29" r="2.6" fill="#14161B"/><circle cx="38" cy="29" r="2.6" fill="#14161B"/><path d="M25 38q7 7 14 0" stroke="#14161B" stroke-width="3" stroke-linecap="round" fill="none"/></symbol><symbol id="s2" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#8AB4F8"/><path d="M17 28 20 12 30 20Zm30 0L44 12 34 20Z" fill="#fff"/><ellipse cx="32" cy="35" rx="17" ry="15" fill="#fff"/><circle cx="26" cy="33" r="2.4" fill="#14161B"/><circle cx="38" cy="33" r="2.4" fill="#14161B"/><path d="M29 40q3 3 6 0" stroke="#14161B" stroke-width="2.4" stroke-linecap="round" fill="none"/></symbol><symbol id="s3" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#C58AF9"/><path d="M32 50C14 38 14 22 24 19c5-1.500 8 1.500 8 5 0-3.500 3-6.500 8-5 10 3 10 19-8 31Z" fill="#fff"/></symbol><symbol id="s4" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F7C873"/><path d="m32 11 6.500 14 15 1.800-11 10.200 3 15L32 44.500 18.500 52l3-15L10.500 26.800 25.500 25Z" fill="#fff"/></symbol><symbol id="s5" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#5BD6B0"/><circle cx="32" cy="32" r="11" fill="#fff"/><g stroke="#fff" stroke-width="4" stroke-linecap="round"><path d="M32 9v6M32 49v6M9 32h6M49 32h6M16 16l4 4M44 44l4 4M48 16l-4 4M20 44l-4 4"/></g></symbol><symbol id="s6" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#F28B82"/><path d="M35 8 17 35h12l-3 21 21-29H35Z" fill="#fff"/></symbol><symbol id="s7" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#5BD6B0"/><path d="M14 50C12 26 28 12 50 14c2 22-12 38-34 36Z" fill="#fff"/><path d="M18 47C27 36 34 29 43 21" stroke="#5BD6B0" stroke-width="3" stroke-linecap="round" fill="none"/></symbol><symbol id="s8" viewBox="0 0 64 64"><rect width="64" height="64" rx="16" fill="#8AB4F8"/><path d="M32 10C22 24 16 31 16 40a16 16 0 0 0 32 0c0-9-6-16-16-30Z" fill="#fff"/></symbol></defs></svg>
+<header class="site-header"><div class="container">
+<a class="brand" href="/ar/" aria-label="الصفحة الرئيسية لستيكر بريدج"><span class="brand-tile"><svg width="26" height="26" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="brand-name">ستيكر بريدج</span></a>
+<nav class="main-nav" aria-label="Main"><a href="#features">المميزات</a><a href="#how">طريقة الاستخدام</a><a href="#guides">الشروحات</a><a href="#faq">الأسئلة</a>
+<div class="lang-switch" role="group" aria-label="اللغة"><a href="/" hreflang="en" lang="en" data-setlang="en">EN</a><a class="on" aria-current="true" href="/ar/" hreflang="ar" lang="ar" data-setlang="ar">العربية</a></div>
+<a class="btn btn-sm" href="/stickerbridge-v1.5.apk" download>تحميل</a></nav>
+</div></header>
 <main id="main">
-<section class="hero" id="top">
-  <div class="container">
-    <div class="hero-copy">
-      <span class="pill"><span class="dot"></span>مجاني لأندرويد · بدون إعلانات · بدون تسجيل</span>
-      <h1>ستيكرات تليجرام، على واتساب.</h1>
-      <p class="lead">يحوّل ستيكر بريدج أي حزمة ستيكرات من تليجرام، ثابتة أو متحركة، إلى حزمة ستيكرات واتساب في دقيقة تقريبًا. ويمكنك أيضًا صناعة ستيكرات من صورك وملفات GIF والفيديو. التطبيق متاح بالعربية والإنجليزية، مع دعم كامل للكتابة من اليمين إلى اليسار.</p>
-      <div class="hero-cta">
-        <a class="btn" href="/stickerbridge-v1.5.apk" download>
-          <svg aria-hidden="true"><use href="#i-download"/></svg>
-          تحميل ملف APK
-        </a>
-        <a class="btn btn-soft" href="https://github.com/stickerbridge/stickerbridge.github.io" rel="noopener">
-          <svg aria-hidden="true"><use href="#i-github"/></svg>
-          الكود على GitHub
-        </a>
-      </div>
-      <p class="hero-meta"><b>الإصدار 1.5</b> · ‏حوالي 3٫4 ميجابايت · أندرويد 8 فأحدث · يُثبَّت مباشرة بدون متجر Play</p>
-    </div>
-    <div class="hero-visual">
-      <div class="phone float" role="img" aria-label="صورة تقريبية لشاشة التحويل في ستيكر بريدج">
-        <div class="phone-screen">
-          <div class="phone-status"><span>9:41</span><span class="sic">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="18" height="10" rx="2"/><rect x="21" y="11" width="2" height="4"/></svg>
-          </span></div>
-          <div class="phone-body">
-            <div class="app-head">
-              <span class="tile"><svg aria-hidden="true"><use href="#i-note"/></svg></span>
-              <span class="name" dir="ltr">Sticker Bridge</span>
-            </div>
-            <div class="card">
-              <div class="field"><svg aria-hidden="true"><use href="#i-note"/></svg><span class="hint">رابط حزمة الستيكرات (t.me/addstickers/…)</span><svg class="end" aria-hidden="true"><use href="#i-paste"/></svg></div>
-              <div class="app-btn"><svg aria-hidden="true"><use href="#i-download"/></svg>جلب الحزمة</div>
-            </div>
-            <div class="card status-card">
-              جارٍ تحويل «Capybara Daily»… ٢٥ من ٤٠
-              <div class="bar"><i></i></div>
-            </div>
-            <div class="stgrid" aria-hidden="true">
-              <span class="st">🦫</span><span class="st">🍊</span><span class="st">😺</span><span class="st">🌊</span>
-              <span class="st">🐼</span><span class="st">🎈</span><span class="st">🦊</span><span class="st">🍉</span>
-            </div>
-          </div>
-          <nav class="app-nav" aria-hidden="true"><span class="it on"><span class="ic"><svg><use href="#i-swap"/></svg></span>تحويل</span><span class="it"><span class="ic"><svg><use href="#i-note"/></svg></span>ستيكراتي</span><span class="it"><span class="ic"><svg><use href="#i-plus"/></svg></span>إنشاء</span><span class="it"><span class="ic"><svg><use href="#i-gear"/></svg></span>الإعدادات</span></nav>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="features">
-  <div class="container">
-    <div class="center reveal">
-      <span class="kicker">المميزات</span>
-      <h2>محوّل وصانع ستيكرات حقيقي، وليس حلًّا مؤقتًا</h2>
-    </div>
-    <div class="grid-4"><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-play"/></svg></span><h3>ستيكرات متحركة</h3><p>تُحوَّل حزم تليجرام الثابتة والمتحركة، وتبقى الستيكرات المتحركة متحركة في واتساب.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>اختر ما تريد تحويله</h3><p>اجلب الحزمة ثم حدّد الستيكرات التي تريدها فقط. لا حاجة لاستيراد 120 ستيكر وأنت تستخدم خمسة منها.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-image"/></svg></span><h3>اصنع ستيكراتك</h3><p>تبويب «إنشاء» الجديد يحوّل صورة، أو ملف GIF أو فيديو قصير، إلى ستيكر واتساب.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><h3>ستيكرات بصوت</h3><p>وضع تجهيز للستيكرات التي تحمل صوتًا: يجهّز ستيكر بريدج المقطع، وتُنهي الستيكر في صانع الستيكرات الخاص بواتساب نفسه.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-import"/></svg></span><h3>استيراد من واتساب</h3><p>أدخل الستيكرات الموجودة عندك في واتساب إلى التطبيق واحتفظ بها مع بقية حزمك.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-note"/></svg></span><h3>فتح ملفات الستيكرات مباشرة</h3><p>افتح ملفات <code dir="ltr">.wastickers</code> و<code dir="ltr">.zip</code> و<code dir="ltr">.webp</code> و<code dir="ltr">.tgs</code> داخل التطبيق مباشرة، مع معاينة وزر «إضافة إلى واتساب».</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-bolt"/></svg></span><h3>يعمل على أندرويد 8 وما بعده</h3><p>يعمل التطبيق على أندرويد 8 (Oreo) وما بعده، فيناسب الهواتف الأقدم أيضًا.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><h3>العربية والإنجليزية</h3><p>التطبيق كله متاح بالعربية والإنجليزية، مع تخطيط صحيح من اليمين إلى اليسار.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><h3>يعمل في الخلفية</h3><p>ابدأ التحويل وكمّل يومك. يصلك إشعار عندما تكون الحزمة جاهزة.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>خصوصية أولًا</h3><p>رمز تليجرام يبقى على هاتفك، والملفات تذهب مباشرة من تليجرام إلى واتساب. لا يوجد خادم لستيكر بريدج في المنتصف.</p></article></div>
-  </div>
-</section>
-
-<section class="section" id="how" style="padding-top:0">
-  <div class="container">
-    <div class="center reveal">
-      <span class="kicker">طريقة الاستخدام</span>
-      <h2>ثلاث خطوات، في دقيقة تقريبًا</h2>
-    </div>
-    <div class="steps"><article class="step reveal"><span class="num">١</span><h3>الصق رابط الحزمة</h3><p>في تليجرام افتح أي حزمة ستيكرات وانسخ رابطها <code>t.me/addstickers/…</code>. الصقه في ستيكر بريدج. زر اللصق يفعلها بضغطة واحدة.</p></article><article class="step reveal"><span class="num">٢</span><h3>أضف رمز البوت مرة واحدة</h3><p>يقدّم تليجرام ملفات الستيكرات عبر واجهة البوتات، لذلك تحتاج رمزًا مجانيًا من <code>@BotFather</code>. أصبح الرمز الآن في «الإعدادات» مع دليل مبسّط للمبتدئين داخل التطبيق. ولا يغادر جهازك أبدًا.</p></article><article class="step reveal"><span class="num">٣</span><h3>حوّل وأضف إلى واتساب</h3><p>اختر كل الستيكرات أو المفضلة فقط، اضغط «تحويل»، ثم «إضافة إلى واتساب». تظهر الحزمة في لوحة الستيكرات جاهزة للإرسال.</p></article></div>
-  </div>
-</section>
-
-<section class="section showcase" style="padding-top:0">
-  <div class="container">
-    <div class="reveal">
-      <div class="phone" role="img" aria-label="صورة تقريبية لشاشة ستيكراتي في ستيكر بريدج">
-        <div class="phone-screen">
-          <div class="phone-status"><span>9:42</span><span class="sic">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="18" height="10" rx="2"/><rect x="21" y="11" width="2" height="4"/></svg>
-          </span></div>
-          <div class="phone-body">
-            <div class="app-head"><span class="name">ستيكراتي</span></div>
-            <div class="field"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="hint">ابحث في حزمك</span></div>
-            <div class="card" style="padding:6px 10px"><div class="pack-row"><span class="thumb">🦫</span><span class="meta"><span class="t" dir="ltr">Capybara Daily</span><br><span class="s">تم التحويل اليوم</span></span><span class="cnt">40</span></div><div class="pack-row"><span class="thumb">😺</span><span class="meta"><span class="t" dir="ltr">Meme Cats</span><br><span class="s">متحركة</span></span><span class="cnt">68</span></div><div class="pack-row"><span class="thumb">🐸</span><span class="meta"><span class="t" dir="ltr">Frog Feels</span><br><span class="s">تم التحويل ٢٨ مايو</span></span><span class="cnt">32</span></div></div>
-            <div class="app-btn"><svg aria-hidden="true"><use href="#i-download"/></svg>إضافة إلى واتساب</div>
-            <div class="app-btn soft">إضافة إلى واتساب للأعمال</div>
-          </div>
-          <nav class="app-nav" aria-hidden="true"><span class="it"><span class="ic"><svg><use href="#i-swap"/></svg></span>تحويل</span><span class="it on"><span class="ic"><svg><use href="#i-note"/></svg></span>ستيكراتي</span><span class="it"><span class="ic"><svg><use href="#i-plus"/></svg></span>إنشاء</span><span class="it"><span class="ic"><svg><use href="#i-gear"/></svg></span>الإعدادات</span></nav>
-        </div>
-      </div>
-    </div>
-    <div class="reveal">
-      <span class="kicker">حزمك مرتبة</span>
-      <h2>كل الحزم المحوّلة في مكان واحد</h2>
-      <p class="muted">يعرض تبويب «ستيكراتي» كل ما حوّلته أو استوردته. ابحث بالاسم، وغيّر أسماء الحزم، واحذف ما انتهيت منه، وأعد إضافة أي حزمة إلى واتساب أو واتساب للأعمال متى شئت.</p>
-      <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>يعمل مع واتساب وواتساب للأعمال</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>إعادة تسمية الحزم والبحث وإعادة إضافتها في أي وقت</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>إشعارات عند الانتهاء أو الفشل فلا تحتاج لمراقبة التحويل</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>امسح ذاكرة التحميل المؤقتة دون أن تخسر حزمك</span></li></ul>
-    </div>
-  </div>
-</section>
-
-<section class="section showcase flip" style="padding-top:0">
-  <div class="container">
-    <div class="reveal">
-      <span class="kicker">جديد في الإصدار 1.5</span>
-      <h2>اصنع ستيكرات من وسائطك</h2>
-      <p class="muted">تبويب «إنشاء» لستيكرات لم تكن موجودة في تليجرام أصلًا. ابدأ من صورة أو ملف GIF أو فيديو قصير، ويجهّزه ستيكر بريدج بصيغة ستيكرات واتساب.</p>
-      <ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>فتح ملفات <code dir="ltr">.wastickers</code> و<code dir="ltr">.zip</code> و<code dir="ltr">.webp</code> و<code dir="ltr">.tgs</code> مباشرة، مع معاينة وزر «إضافة إلى واتساب»</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ستيكر من صورة، أو من GIF أو فيديو</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>وضع تجهيز الستيكر بصوت: أنهِ الستيكر في صانع ستيكرات واتساب نفسه</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>استيراد الستيكرات الموجودة عندك في واتساب</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>بدون تسجيل وبدون علامة مائية على ما تصنعه</span></li></ul>
-    </div>
-    <div class="reveal">
-      <div class="phone" role="img" aria-label="صورة تقريبية لشاشة الإنشاء في ستيكر بريدج">
-        <div class="phone-screen">
-          <div class="phone-status"><span>9:43</span><span class="sic">
-            <svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="18" height="10" rx="2"/><rect x="21" y="11" width="2" height="4"/></svg>
-          </span></div>
-          <div class="phone-body">
-            <div class="app-head"><span class="name">إنشاء</span></div>
-            <div class="chips"><span class="chip on">صورة</span><span class="chip">GIF / فيديو</span><span class="chip">ستيكر بصوت</span></div>
-            <div class="card crop"><div class="crop-box"><span>🦫</span></div><p>اختر صورة، اقصّها، وانتهى.</p></div>
-            <div class="app-btn"><svg aria-hidden="true"><use href="#i-plus"/></svg>إنشاء ستيكر</div>
-          </div>
-          <nav class="app-nav" aria-hidden="true"><span class="it"><span class="ic"><svg><use href="#i-swap"/></svg></span>تحويل</span><span class="it"><span class="ic"><svg><use href="#i-note"/></svg></span>ستيكراتي</span><span class="it on"><span class="ic"><svg><use href="#i-plus"/></svg></span>إنشاء</span><span class="it"><span class="ic"><svg><use href="#i-gear"/></svg></span>الإعدادات</span></nav>
-        </div>
-      </div>
-    </div>
-  </div>
-</section>
-
-<section class="section" id="faq" style="padding-top:0">
-  <div class="container">
-    <div class="center reveal">
-      <span class="kicker">الأسئلة الشائعة</span>
-      <h2>أسئلتكم وأجوبتها</h2>
-    </div>
-    <div class="faq"><details class="reveal"><summary>ما هو ستيكر بريدج؟</summary><p>ستيكر بريدج تطبيق أندرويد مجاني يحوّل حزم ستيكرات تليجرام إلى ستيكرات واتساب، ويتيح لك صناعة ستيكراتك من الصور وملفات GIF والفيديو. الصق رابط الحزمة من تليجرام (<code>t.me/addstickers/…</code>)، اختر الستيكرات التي تريدها، وأضفها إلى واتساب أو واتساب للأعمال.</p></details><details class="reveal"><summary>ما الجديد في الإصدار 1.5؟</summary><p>يعمل ستيكر بريدج الآن على أندرويد 8 وما بعده. ويمكنك أيضًا فتح ملفات الستيكرات مباشرة: ملفات <code dir="ltr">.wastickers</code> و<code dir="ltr">.zip</code> و<code dir="ltr">.webp</code> و<code dir="ltr">.tgs</code> تفتح في ستيكر بريدج مع معاينة وزر «إضافة إلى واتساب»، فيمكن معاينة أي ملف ستيكر يصلك وإضافته دون الحاجة إلى رابط تليجرام.</p></details><details class="reveal"><summary>هل يدعم الستيكرات المتحركة من تليجرام؟</summary><p>نعم. تُدعم الحزم الثابتة والمتحركة، وتحتفظ الحزم المتحركة بحركتها كستيكرات متحركة في واتساب.</p></details><details class="reveal"><summary>لماذا أحتاج إلى رمز بوت تليجرام؟</summary><p>يقدّم تليجرام ملفات الستيكرات عبر واجهة البوتات. يستخدم ستيكر بريدج رمز بوت تنشئه بنفسك من <code>@BotFather</code>، مجانًا وفي دقيقة تقريبًا، لتنزيل ملفات الحزمة. يُحفظ على جهازك فقط ولا يُرسل إلا إلى واجهة تليجرام نفسها. وفي الإعدادات دليل مبسّط يرشدك خطوة بخطوة. لا تحتاج إلى رمز لتبويب «إنشاء».</p></details><details class="reveal"><summary>كيف تعمل الستيكرات التي تحمل صوتًا؟</summary><p>صيغة ستيكرات واتساب لا تحمل الصوت بحد ذاتها. وضع «ستيكر بصوت» في ستيكر بريدج يجهّز المقطع، وتُنهي الستيكر داخل صانع ستيكرات واتساب نفسه.</p></details><details class="reveal"><summary>هل ترفعون ستيكراتي إلى خادم ما؟</summary><p>لا. التحويل يتم على هاتفك. تنتقل ملفات الستيكرات مباشرة من خوادم تليجرام إلى جهازك، وتذهب الحزمة الجاهزة مباشرة إلى واتساب. لا يوجد خادم لستيكر بريدج في المنتصف.</p></details><details class="reveal"><summary>هل أستطيع تحويل بعض الستيكرات فقط من الحزمة؟</summary><p>نعم. بعد جلب الحزمة تظهر لك شبكة الستيكرات كاملة وتحدد ما تريده، الحزمة كلها أو بضعة ستيكرات.</p></details><details class="reveal"><summary>هل يعمل مع واتساب للأعمال؟</summary><p>نعم. يمكن إضافة كل حزمة إلى واتساب أو إلى واتساب للأعمال، حسب ما تفضّل.</p></details><details class="reveal"><summary>هل ستيكر بريدج مجاني فعلًا؟</summary><p>نعم. مجاني بلا إعلانات ولا اشتراكات ولا مشتريات داخل التطبيق ولا نسخة مدفوعة، وبدون تسجيل. هو مشروع جانبي مستقل.</p></details><details class="reveal"><summary>ما إصدارات أندرويد المدعومة؟</summary><p>أندرويد 8 (Oreo) وما بعده. يُثبَّت ملف APK مباشرة. اسمح بالتثبيت من المتصفح عندما يسألك أندرويد وستكون جاهزًا.</p></details></div>
-  </div>
-</section>
-
-<section class="section" id="download" style="padding-top:0">
-  <div class="container">
-    <div class="dl-band reveal">
-      <h2>حمّل ستيكر بريدج</h2>
-      <p>حمّل ملف APK وابدأ بنقل حزم تليجرام المفضلة إلى واتساب، أو اصنع ستيكرات جديدة من وسائطك. مجاني، بدون إعلانات وبدون حساب.</p>
-      <a class="btn" href="/stickerbridge-v1.5.apk" download>
-        <svg aria-hidden="true"><use href="#i-download"/></svg>
-        تحميل ستيكر بريدج الإصدار 1.5
-      </a>
-      <p class="dl-note">أندرويد 8+ · حوالي 3٫4 ميجابايت · <code>com.stickerbridge.app</code> · نسخة موقّعة للتجربة (debug)</p>
-    </div>
-  </div>
-</section>
+<section class="hero" id="top"><div class="container">
+<div class="hero-copy"><span class="pill"><span class="dot"></span>مجاني لأندرويد. بلا إعلانات. بلا حساب.</span>
+<h1>ستيكرات تليجرام، على واتساب.</h1><p class="lead">ستيكر بريدج يحوّل أي حزمة ستيكرات من تليجرام إلى حزمة واتساب في دقيقة تقريبًا، والمتحركة أيضًا. ويصنع لك ستيكرات من صورك ومقاطع GIF والفيديو.</p>
+<div class="hero-cta"><a class="btn" href="/stickerbridge-v1.5.apk" download><svg aria-hidden="true"><use href="#i-download"/></svg>تحميل ملف APK</a><a class="btn btn-soft" href="#how">طريقة الاستخدام</a></div>
+<p class="hero-meta"><b>الإصدار 1.5</b> &nbsp;|&nbsp; 3.4 ميجابايت &nbsp;|&nbsp; أندرويد 8 أو أحدث &nbsp;|&nbsp; يُثبَّت من الملف مباشرة، بدون متجر بلاي</p></div>
+<div class="hero-visual"><span class="deco d1"><svg class="stk" aria-hidden="true"><use href="#s4"/></svg></span><span class="deco d2"><svg class="stk" aria-hidden="true"><use href="#s3"/></svg></span><span class="deco d3"><svg class="stk" aria-hidden="true"><use href="#s2"/></svg></span><div class="float"><div class="phone" role="img" aria-label="صورة توضيحية لشاشة ستيكر بريدج"><div class="phone-screen"><div class="phone-status"><span>9:41</span><span class="sic"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="18" height="10" rx="2"/><rect x="21" y="11" width="2" height="4"/></svg></span></div><div class="phone-body"><div class="app-head"><span class="tile"><svg><use href="#i-logo"/></svg></span><span class="name" dir="ltr">Sticker Bridge</span></div>
+<div class="card"><div class="field"><svg aria-hidden="true"><use href="#i-note"/></svg><span class="hint">رابط حزمة الستيكرات (t.me/addstickers/…)</span><svg aria-hidden="true" class="end"><use href="#i-paste"/></svg></div><div class="app-btn"><svg aria-hidden="true"><use href="#i-download"/></svg>جلب الحزمة</div></div>
+<div class="card status-card">جارٍ تحويل «<bdi dir="ltr">Sunny Days</bdi>»: 25 من 40<div class="bar"><i></i></div></div>
+<div class="stgrid" aria-hidden="true"><span class="st"><svg class="stk" aria-hidden="true"><use href="#s1"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s2"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s3"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s4"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s5"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s6"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s7"/></svg></span><span class="st"><svg class="stk" aria-hidden="true"><use href="#s8"/></svg></span></div></div><nav class="app-nav" aria-hidden="true"><span class="it on"><span class="ic"><svg><use href="#i-swap"/></svg></span>تحويل</span><span class="it"><span class="ic"><svg><use href="#i-note"/></svg></span>ستيكراتي</span><span class="it"><span class="ic"><svg><use href="#i-plus"/></svg></span>إنشاء</span><span class="it"><span class="ic"><svg><use href="#i-gear"/></svg></span>الإعدادات</span></nav></div></div></div></div>
+</div></section>
+<section class="section" id="features"><div class="container"><div class="center reveal"><span class="kicker">ماذا يفعل</span><h2>تطبيق صغير، وكل ما يلزم للستيكرات</h2></div><div class="grid-4"><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-play"/></svg></span><h3>المتحركة تبقى متحركة</h3><p>الحزم الثابتة والمتحركة تتحول كلها، والحركة تنتقل معها إلى واتساب.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-check"/></svg></span><h3>خذ ما تريده فقط</h3><p>اجلب الحزمة، ثم حدّد الستيكرات التي ستستخدمها فعلًا. لا داعي لاستيراد 120 ستيكر لتستخدم خمسة.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-image"/></svg></span><h3>اصنع ستيكراتك</h3><p>تبويب إنشاء يحوّل صورة أو مقطع GIF أو فيديو إلى ستيكر واتساب. بلا علامة مائية.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><h3>وضع الستيكر الصوتي</h3><p>ستيكرات واتساب لا تحمل صوتًا بنفسها. هذا الوضع يجهّز مقطعك، وتكمل أنت في صانع الستيكرات داخل واتساب.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-import"/></svg></span><h3>استورد ما عندك</h3><p>استورد الستيكرات الموجودة في واتساب واحتفظ بها مع بقية حزمك.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-file"/></svg></span><h3>افتح ملفات الستيكرات</h3><p>اضغط على ملف <code>.wastickers</code> أو <code>.zip</code> أو <code>.webp</code> أو <code>.tgs</code>. ستظهر لك معاينة وزر إضافة إلى واتساب.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-phone"/></svg></span><h3>يعمل من أندرويد 8</h3><p>الهواتف القديمة مناسبة. يكفي أندرويد 8 (أوريو) أو أحدث.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-globe"/></svg></span><h3>عربي وإنجليزي</h3><p>التطبيق كله بالعربية والإنجليزية، مع اتجاه كتابة صحيح من اليمين لليسار.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-bell"/></svg></span><h3>يحوّل في الخلفية</h3><p>ابدأ التحويل وارجع لشغلك. يصلك إشعار عند الانتهاء أو عند حدوث خطأ.</p></article><article class="feat reveal"><span class="tile"><svg aria-hidden="true"><use href="#i-shield"/></svg></span><h3>خصوصيتك محفوظة</h3><p>رمز تليجرام يبقى على هاتفك. الملفات تنتقل من تليجرام إلى جهازك ثم إلى واتساب. لا يوجد خادم لستيكر بريدج في المنتصف.</p></article></div></div></section>
+<section class="section tight" id="how"><div class="container"><div class="center reveal"><span class="kicker">طريقة الاستخدام</span><h2>ثلاث خطوات، في دقيقة تقريبًا</h2></div><div class="steps"><article class="step reveal"><span class="num">١</span><h3>الصق رابط الحزمة</h3><p>في تليجرام افتح حزمة ستيكرات وانسخ رابطها. شكله <code>t.me/addstickers/PackName</code>. الصقه في ستيكر بريدج.</p></article><article class="step reveal"><span class="num">٢</span><h3>أضف رمز البوت مرة واحدة</h3><p>تليجرام يعطي ملفات الستيكرات للبوتات فقط، لذلك تحتاج رمزًا مجانيًا من <code>@BotFather</code>. يأخذ دقيقة، وتفعله مرة واحدة، وفي الإعدادات دليل للمبتدئين بكل الخطوات.</p></article><article class="step reveal"><span class="num">٣</span><h3>حوّل ثم أضف</h3><p>اختر كل الستيكرات أو بعضها، واضغط تحويل، ثم إضافة إلى واتساب. تظهر الحزمة في لوحة الستيكرات وجاهزة للإرسال.</p></article></div></div></section>
+<section class="section tight showcase"><div class="container"><div class="reveal"><div class="phone" role="img" aria-label="صورة توضيحية لشاشة ستيكر بريدج"><div class="phone-screen"><div class="phone-status"><span>9:42</span><span class="sic"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="18" height="10" rx="2"/><rect x="21" y="11" width="2" height="4"/></svg></span></div><div class="phone-body"><div class="app-head"><span class="name">ستيكراتي</span></div>
+<div class="field"><svg aria-hidden="true"><use href="#i-search"/></svg><span class="hint">ابحث في حزمك</span></div>
+<div class="card" style="padding:6px 10px"><div class="pack-row"><span class="thumb"><svg class="stk" aria-hidden="true"><use href="#s1"/></svg></span><span class="meta"><span class="t" dir="ltr">Sunny Days</span><br><span class="s">تم تحويلها اليوم</span></span><span class="cnt">40</span></div><div class="pack-row"><span class="thumb"><svg class="stk" aria-hidden="true"><use href="#s2"/></svg></span><span class="meta"><span class="t" dir="ltr">Meme Cats</span><br><span class="s">متحركة</span></span><span class="cnt">24</span></div><div class="pack-row"><span class="thumb"><svg class="stk" aria-hidden="true"><use href="#s4"/></svg></span><span class="meta"><span class="t" dir="ltr">Night Owl</span><br><span class="s"></span></span><span class="cnt">16</span></div></div>
+<div class="app-btn"><svg aria-hidden="true"><use href="#i-download"/></svg>إضافة إلى واتساب</div><div class="app-btn soft">إضافة إلى واتساب للأعمال</div></div><nav class="app-nav" aria-hidden="true"><span class="it"><span class="ic"><svg><use href="#i-swap"/></svg></span>تحويل</span><span class="it on"><span class="ic"><svg><use href="#i-note"/></svg></span>ستيكراتي</span><span class="it"><span class="ic"><svg><use href="#i-plus"/></svg></span>إنشاء</span><span class="it"><span class="ic"><svg><use href="#i-gear"/></svg></span>الإعدادات</span></nav></div></div></div><div class="reveal"><span class="kicker">مكتبتك</span><h2>كل حزمة حوّلتها، في مكان واحد</h2><p class="muted">تبويب ستيكراتي يعرض ما حوّلته أو استوردته. ابحث بالاسم، غيّر اسم الحزمة، احذف ما انتهيت منه، أو أضف أي حزمة إلى واتساب مرة أخرى متى شئت.</p><ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>يعمل مع واتساب وواتساب للأعمال</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>غيّر الاسم وابحث وأعد الإضافة في أي وقت</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>إشعار عند انتهاء التحويل أو فشله</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>امسح ذاكرة التحميل المؤقتة دون أن تفقد حزمك</span></li></ul></div></div></section>
+<section class="section tight showcase flip"><div class="container"><div class="reveal"><span class="kicker">جديد في 1.5</span><h2>ستيكرات من صورك ومقاطعك</h2><p class="muted">تبويب إنشاء مخصص لستيكرات لم تكن موجودة في تليجرام أصلًا. ابدأ من صورة أو مقطع GIF أو فيديو قصير، وستيكر بريدج يجهزه بصيغة ستيكرات واتساب.</p><ul><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>افتح ملفات <code>.wastickers</code> و<code>.zip</code> و<code>.webp</code> و<code>.tgs</code> مباشرة من مدير الملفات</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>ستيكر من صورة، أو من GIF أو فيديو</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>وضع الستيكر الصوتي: تكمل الستيكر في صانع واتساب نفسه</span></li><li><svg aria-hidden="true"><use href="#i-check"/></svg><span>بلا حساب وبلا علامة مائية على ما تصنعه</span></li></ul></div><div class="reveal"><div class="phone" role="img" aria-label="صورة توضيحية لشاشة ستيكر بريدج"><div class="phone-screen"><div class="phone-status"><span>9:43</span><span class="sic"><svg width="14" height="14" viewBox="0 0 24 24" fill="currentColor"><rect x="2" y="8" width="18" height="10" rx="2"/><rect x="21" y="11" width="2" height="4"/></svg></span></div><div class="phone-body"><div class="app-head"><span class="name">إنشاء</span></div>
+<div class="chips"><span class="chip on">صورة</span><span class="chip">GIF / فيديو</span><span class="chip">ستيكر صوتي</span></div>
+<div class="card crop"><div class="crop-box"><svg class="stk" aria-hidden="true"><use href="#s3"/></svg></div><p>اختر صورة، اقصّها، وخلصنا.</p></div>
+<div class="app-btn"><svg aria-hidden="true"><use href="#i-plus"/></svg>إنشاء ستيكر</div></div><nav class="app-nav" aria-hidden="true"><span class="it"><span class="ic"><svg><use href="#i-swap"/></svg></span>تحويل</span><span class="it"><span class="ic"><svg><use href="#i-note"/></svg></span>ستيكراتي</span><span class="it on"><span class="ic"><svg><use href="#i-plus"/></svg></span>إنشاء</span><span class="it"><span class="ic"><svg><use href="#i-gear"/></svg></span>الإعدادات</span></nav></div></div></div></div></section>
+<section class="section tight" id="guides"><div class="container"><div class="center reveal"><span class="kicker">الشروحات</span><h2>خطوة بخطوة، لكل ما جئت من أجله</h2><p class="muted sub">كل شرح يغطي مهمة واحدة من أولها لآخرها.</p></div><div class="gcards five"><a class="gcard reveal" href="/ar/convert-telegram-stickers-to-whatsapp/"><span class="tile"><svg aria-hidden="true"><use href="#i-swap"/></svg></span><h3>تحويل ستيكرات تليجرام</h3><p>انسخ رابط الحزمة من تليجرام، والصقه في التطبيق، وتجدها في واتساب بعد دقيقة.</p><span class="more">اقرأ الشرح</span></a><a class="gcard reveal" href="/ar/make-whatsapp-sticker-from-photo/"><span class="tile"><svg aria-hidden="true"><use href="#i-image"/></svg></span><h3>ستيكر من صورة</h3><p>اختر صورة، اقصّها، وأرسلها كستيكر واتساب. بلا علامة مائية وبلا حساب.</p><span class="more">اقرأ الشرح</span></a><a class="gcard reveal" href="/ar/whatsapp-animated-sticker-maker/"><span class="tile"><svg aria-hidden="true"><use href="#i-play"/></svg></span><h3>صانع الستيكرات المتحركة</h3><p>حوّل GIF أو مقطعًا قصيرًا إلى ستيكر متحرك، أو حوّل حزمة متحركة من تليجرام.</p><span class="more">اقرأ الشرح</span></a><a class="gcard reveal" href="/ar/whatsapp-sound-stickers/"><span class="tile"><svg aria-hidden="true"><use href="#i-mic"/></svg></span><h3>الستيكر الصوتي</h3><p>ما يمكن وما لا يمكن للستيكرات الصوتية في واتساب، وكيف يساعدك ستيكر بريدج في تجهيزها.</p><span class="more">اقرأ الشرح</span></a><a class="gcard reveal" href="/ar/open-wastickers-file/"><span class="tile"><svg aria-hidden="true"><use href="#i-file"/></svg></span><h3>فتح ملف wastickers</h3><p>معك ملف wastickers أو zip أو webp أو tgs؟ هكذا تعاينه وتضيفه إلى واتساب.</p><span class="more">اقرأ الشرح</span></a></div></div></section>
+<section class="section" id="faq"><div class="container"><div class="center reveal"><span class="kicker">الأسئلة الشائعة</span><h2>أسئلة يسألها الناس</h2></div><div class="faq"><details class="reveal"><summary>ما هو ستيكر بريدج؟</summary><p>تطبيق أندرويد مجاني يحوّل حزم ستيكرات تليجرام إلى ستيكرات واتساب، ويصنع ستيكرات جديدة من الصور ومقاطع GIF والفيديو. تلصق رابط الحزمة (<code>t.me/addstickers/…</code>)، وتختار الستيكرات، وتضيفها إلى واتساب أو واتساب للأعمال.</p></details><details class="reveal"><summary>هل هو مجاني فعلًا؟</summary><p>نعم. بلا إعلانات، وبلا اشتراك، وبلا شراء داخل التطبيق، وبلا نسخة مدفوعة، وبلا تسجيل. هو مشروع مستقل أعمل عليه في وقتي الخاص.</p></details><details class="reveal"><summary>هل يدعم ستيكرات تليجرام المتحركة؟</summary><p>نعم. الحزم المتحركة تتحول إلى ستيكرات واتساب متحركة وتحتفظ بحركتها.</p></details><details class="reveal"><summary>لماذا يطلب رمز بوت تليجرام؟</summary><p>تليجرام يقدّم ملفات الستيكرات عبر واجهة البوتات. تنشئ الرمز بنفسك من <code>@BotFather</code> في دقيقة تقريبًا. يُحفظ على هاتفك ولا يُرسل إلا إلى تليجرام. في الإعدادات دليل للمبتدئين. وتبويب إنشاء لا يحتاج رمزًا.</p></details><details class="reveal"><summary>هل تُرفع ستيكراتي إلى خادم؟</summary><p>لا. التحويل يتم على هاتفك. الملفات تنتقل من تليجرام إلى جهازك، والحزمة الجاهزة تدخل واتساب مباشرة. لا يوجد خادم لستيكر بريدج في الوسط.</p></details><details class="reveal"><summary>هل أستطيع تحويل بعض ستيكرات الحزمة فقط؟</summary><p>نعم. بعد جلب الحزمة تظهر لك الشبكة كاملة، وتحدد منها ما تريد.</p></details><details class="reveal"><summary>هل يعمل مع واتساب للأعمال؟</summary><p>نعم. كل حزمة يمكن إضافتها إلى واتساب أو واتساب للأعمال، حسب ما تفضّل.</p></details><details class="reveal"><summary>كيف تعمل الستيكرات الصوتية؟</summary><p>صيغة ستيكرات واتساب لا تحمل صوتًا بنفسها. وضع الستيكر الصوتي يجهّز المقطع، وتكمل الستيكر في صانع الستيكرات داخل واتساب. <a href="/ar/whatsapp-sound-stickers/">الشرح الكامل هنا</a>.</p></details><details class="reveal"><summary>ما إصدارات أندرويد المدعومة؟</summary><p>أندرويد 8 (أوريو) وما بعده. افتح ملف APK، واسمح بالتثبيت من المتصفح عندما يسألك أندرويد، وانتهى الأمر.</p></details></div></div></section>
+<section class="section" id="download"><div class="container"><div class="dl-band reveal">
+<span class="dl-logo"><svg aria-hidden="true" width="44" height="44"><use href="#i-logo"/></svg></span>
+<h2>حمّل ستيكر بريدج</h2><p>ملف واحد حجمه 3.4 ميجابايت تقريبًا. مجاني، بلا إعلانات، وبلا حساب. حمّله وافتحه، وأول حزمة تليجرام عندك تجهز في دقيقة.</p>
+<a class="btn" href="/stickerbridge-v1.5.apk" download><svg aria-hidden="true"><use href="#i-download"/></svg>تحميل ستيكر بريدج 1.5</a>
+<p class="dl-note">الإصدار 1.5 لأندرويد 8 فأحدث. هذه نسخة موقّعة للتجربة (debug)، فسيطلب منك أندرويد السماح بالتثبيت من المتصفح. اسم الحزمة <code>com.stickerbridge.app</code>.</p></div></div></section>
 </main>
-
-<footer>
-  <div class="container">
-    <a class="brand" href="#top"><span class="brand-tile"><svg width="22" height="22" aria-hidden="true"><use href="#i-logo"/></svg></span><span dir="ltr">Sticker Bridge</span></a>
-    <div class="links">
-      <a href="#features">المميزات</a>
-      <a href="#how">طريقة الاستخدام</a>
-      <a href="#faq">الأسئلة الشائعة</a>
-      <a href="https://github.com/stickerbridge/stickerbridge.github.io" rel="noopener">GitHub</a>
-      <a href="/stickerbridge-v1.5.apk" download>APK</a>
-    </div>
-    <p class="made-by">من تطوير <strong dir="ltr">Ali Abdelmoaty</strong>
-      <a href="https://www.linkedin.com/in/ali-abdelmoaty10" target="_blank" rel="noopener" aria-label="Ali Abdelmoaty on LinkedIn"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
-      <a href="https://github.com/aliabdelmoaty" target="_blank" rel="noopener" aria-label="Ali Abdelmoaty on GitHub"><svg aria-hidden="true"><use href="#i-github"/></svg></a>
-    </p>
-    <p class="copy">© 2026 ستيكر بريدج. مجاني ومستقل.</p>
-  </div>
-  <div class="container">
-    <p class="disclaimer">ستيكر بريدج تطبيق مستقل وغير تابع لتليجرام أو واتساب أو ميتا. «Telegram» و«WhatsApp» علامتان تجاريتان لأصحابهما.</p>
-  </div>
-</footer>
-
+<footer><div class="container foot-top">
+<a class="brand" href="/ar/"><span class="brand-tile"><svg width="24" height="24" aria-hidden="true"><use href="#i-logo"/></svg></span><span class="brand-name">ستيكر بريدج</span></a>
+<div class="links"><a href="/ar/convert-telegram-stickers-to-whatsapp/">تحويل ستيكرات تليجرام</a><a href="/ar/make-whatsapp-sticker-from-photo/">ستيكر من صورة</a><a href="/ar/whatsapp-animated-sticker-maker/">صانع الستيكرات المتحركة</a><a href="/ar/whatsapp-sound-stickers/">الستيكر الصوتي</a><a href="/ar/open-wastickers-file/">فتح ملف wastickers</a><a href="/stickerbridge-v1.5.apk" download>APK</a></div></div>
+<div class="container foot-mid"><p class="made-by">صنع بواسطة <strong>علي عبد المعطي</strong>
+<a href="https://www.linkedin.com/in/ali-abdelmoaty10" target="_blank" rel="noopener" aria-label="علي عبد المعطي على لينكدإن"><svg aria-hidden="true"><use href="#i-linkedin"/></svg></a>
+<a href="https://github.com/aliabdelmoaty" target="_blank" rel="noopener" aria-label="علي عبد المعطي على جيت هب"><svg aria-hidden="true"><use href="#i-github"/></svg></a></p>
+<p class="copy">© 2026 ستيكر بريدج. مجاني ومستقل.</p></div>
+<div class="container"><p class="disclaimer">ستيكر بريدج تطبيق مستقل وغير تابع لتليجرام أو واتساب أو ميتا. تليجرام وواتساب علامتان تجاريتان لأصحابهما.</p></div></footer>
 <script>
-// Remember the manual language choice.
 document.querySelectorAll('[data-setlang]').forEach(function(a){a.addEventListener('click',function(){try{localStorage.setItem('sb_lang',a.getAttribute('data-setlang'))}catch(e){}})});
-// Reveal-on-scroll; respects reduced motion via CSS.
-(function(){
-  var els=document.querySelectorAll('.reveal');
-  var show=function(e){e.classList.add('in')};
-  if(!('IntersectionObserver' in window)){els.forEach(show);return;}
-  var io=new IntersectionObserver(function(entries){
-    entries.forEach(function(en){if(en.isIntersecting){show(en.target);io.unobserve(en.target);}});
-  },{threshold:.12});
-  els.forEach(function(e){io.observe(e)});
-  setTimeout(function(){els.forEach(show)},1500);
-})();
+(function(){var els=document.querySelectorAll('.reveal');var show=function(e){e.classList.add('in')};
+if(!('IntersectionObserver' in window)){els.forEach(show);return;}
+var io=new IntersectionObserver(function(en){en.forEach(function(x){if(x.isIntersecting){show(x.target);io.unobserve(x.target)}})},{threshold:.12});
+els.forEach(function(e){io.observe(e)});setTimeout(function(){els.forEach(show)},2000);})();
 </script>
 </body>
 </html>

@@ -1,16 +1,10 @@
-# Sticker Bridge — landing page
+# Sticker Bridge website
 
-Landing site for **Sticker Bridge**, a free Android app that converts Telegram
-sticker packs (static + animated) into WhatsApp stickers.
+Landing site and guides for Sticker Bridge, a free Android app that converts
+Telegram sticker packs into WhatsApp stickers and makes stickers from photos,
+GIFs and videos.
 
-- Live site + APK download: https://stickerbridge.github.io/
-- The site theme is taken 1:1 from the app's own resources
-  (`values/colors.xml`, `values/dimens.xml`, `values/styles.xml`):
-  background `#14161B`, surfaces `#1D2027`/`#272B34`, outline `#353A46`,
-  mint accent `#5BD6B0`, corner radii 15/20/25.
+Live site: https://stickerbridge.github.io/ (English) and https://stickerbridge.github.io/ar/ (Arabic)
 
-## Files
-- `index.html` — English landing page (`/ar/index.html` is the full Arabic RTL version; hreflang + language switcher) with JSON-LD, OG tags
-- `stickerbridge-v1.5.apk` — the app (v1.5, Android 8+)
-- `assets/` — styles, icons, OG image
-- `sitemap.xml`, `robots.txt`
+Plain static HTML and CSS, no build step needed to host it.
+The current APK is `stickerbridge-v1.5.apk`.
