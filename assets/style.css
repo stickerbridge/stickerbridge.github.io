@@ -169,6 +169,11 @@ footer .links{display:flex;gap:22px;flex-wrap:wrap}
 footer a{color:var(--text-2);font-size:14px}
 footer a:hover{color:var(--text)}
 footer .copy{font-size:13.5px;color:var(--text-2)}
+.made-by{display:flex;align-items:center;gap:9px;font-size:14px;color:var(--text-2)}
+.made-by strong{color:var(--text);font-weight:600}
+.made-by a{display:inline-flex;width:34px;height:34px;border-radius:10px;background:var(--surface-high);align-items:center;justify-content:center}
+.made-by a svg{width:17px;height:17px;fill:var(--text-2);transition:fill .15s ease}
+.made-by a:hover svg{fill:var(--accent)}
 .disclaimer{font-size:12.5px;color:var(--text-2);margin-top:14px;opacity:.8}
 
 /* Motion */
