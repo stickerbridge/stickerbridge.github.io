@@ -41,6 +41,7 @@ h3{font-size:18px}
 .main-nav{margin-inline-start:auto;display:flex;align-items:center;gap:22px}
 .main-nav a{color:var(--text-2);font-size:15px;font-weight:500}
 .main-nav a:hover{color:var(--text);text-decoration:none}
+.main-nav a.btn,.main-nav a.btn:hover{color:var(--on-accent)}
 .main-nav .btn{font-size:14px}
 @media(max-width:760px){.main-nav a:not(.btn){display:none}}
 
